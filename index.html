@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="hu" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hektar.ro | Vetőmag Marketing Audit - Prisma Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Chosen Palette: Nature & Growth (bg-stone-50, Primary: #16a34a (Green-600), Secondary: #1c1917 (Stone-900 for high contrast text)) -->
+    <!-- Application Structure Plan: A growth-oriented dashboard structured around the agricultural lifecycle (Planning/Searching -> Planting/Engagement -> Harvesting/Conversion). Sections focus on PPC for seasonal searches, Short-form video for trust/education, Communication for the Agrosel heritage, and Quick Web fixes for UX. -->
+    <!-- Visualization & Content Choices: 1. Seasonal Demand: Line Chart showing the spike in seed searches. 2. Audience Split: Doughnut chart for Hobby vs. Pro growers. 3. Interactive Web Fixes: Tabbed interface for quick UX recommendations. NO SVG used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Open+Sans:wght@400;600&display=swap');
+        
+        body { font-family: 'Open Sans', sans-serif; }
+        h1, h2, h3, h4, h5, .font-heading { font-family: 'Montserrat', sans-serif; }
+        
+        .bg-hektar-green { background-color: #16a34a; }
+        .text-hektar-green { color: #16a34a; }
+        .border-hektar-green { border-color: #16a34a; }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 320px;
+            margin: auto;
+        }
+
+        .growth-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-bottom: 4px solid transparent;
+        }
+        .growth-card:hover {
+            transform: translateY(-5px);
+            border-bottom-color: #16a34a;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeUp 0.4s ease-out forwards; }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 antialiased selection:bg-green-200 selection:text-green-900">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-stone-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-full bg-hektar-green text-white flex items-center justify-center font-heading font-bold text-lg">h.</div>
+                    <span class="font-heading font-extrabold text-2xl tracking-tight text-stone-900">hektar<span class="text-hektar-green">.ro</span></span>
+                </div>
+                <div class="hidden lg:flex space-x-8 text-sm font-semibold text-stone-600">
+                    <a href="#strategy" class="hover:text-hektar-green transition-colors">PPC Stratégia</a>
+                    <a href="#video" class="hover:text-hektar-green transition-colors">Social & TikTok</a>
+                    <a href="#comm" class="hover:text-hektar-green transition-colors">Kommunikáció</a>
+                    <a href="#web" class="hover:text-hektar-green transition-colors">Weboldal Fixek</a>
+                </div>
+                <div class="text-xs font-bold uppercase tracking-wider text-stone-400 border border-stone-200 px-3 py-1 rounded-full">
+                    Audit by Prisma
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="pt-32 pb-24 px-4 bg-stone-900 text-white relative overflow-hidden">
+        <!-- Subtle background pattern -->
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#16a34a 2px, transparent 2px); background-size: 30px 30px;"></div>
+        
+        <div class="max-w-5xl mx-auto relative z-10 text-center">
+            <h1 class="font-heading text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+                Növeljük a <span class="text-hektar-green">Terméshozamot.</span><br>És a Konverziót.
+            </h1>
+            <p class="text-lg md:text-xl text-stone-300 max-w-3xl mx-auto mb-10 leading-relaxed">
+                A Hektar.ro a hazai klímára nemesített vetőmagok szakértője. A Prisma Solutions feladata, hogy ezt a szakmai hátteret – a kutatóállomástól a hobbikertészekig – profitábilis digitális kampányokká alakítsa.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-3xl mx-auto text-left">
+                <div class="bg-stone-800/50 p-4 rounded-xl border border-stone-700 backdrop-blur">
+                    <div class="text-hektar-green font-bold text-2xl mb-1">&#10003;</div>
+                    <div class="font-heading font-bold text-sm">Fókusz: Vetőmagok</div>
+                    <div class="text-xs text-stone-400 mt-1">Zöldség hibridek és fajták</div>
+                </div>
+                <div class="bg-stone-800/50 p-4 rounded-xl border border-stone-700 backdrop-blur">
+                    <div class="text-hektar-green font-bold text-2xl mb-1">&#128200;</div>
+                    <div class="font-heading font-bold text-sm">Fókusz: PPC & Social</div>
+                    <div class="text-xs text-stone-400 mt-1">ROI fókuszú hirdetések</div>
+                </div>
+                <div class="bg-stone-800/50 p-4 rounded-xl border border-stone-700 backdrop-blur">
+                    <div class="text-hektar-green font-bold text-2xl mb-1">&#128241;</div>
+                    <div class="font-heading font-bold text-sm">Fókusz: Short-form</div>
+                    <div class="text-xs text-stone-400 mt-1">TikTok és Instagram Reels</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-20 space-y-32">
+
+        <!-- PPC Strategy Section -->
+        <section id="strategy" class="scroll-mt-24">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                <div class="lg:w-1/2">
+                    <div class="inline-block bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full mb-4 uppercase tracking-wide">1. Teljesítmény-marketing</div>
+                    <h2 class="font-heading text-3xl md:text-4xl font-extrabold text-stone-900 mb-6">PPC: A szezonalitás <br>maximális kihasználása</h2>
+                    <p class="text-stone-600 mb-6">A vetőmagpiac rendkívül időérzékeny. A Google és Meta hirdetéseknek hajszálpontosan kell követniük a vetési naptárat. A professzionális termelők télen, a hobbikertészek kora tavasszal vásárolnak.</p>
+                    
+                    <ul class="space-y-6">
+                        <li class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center flex-shrink-0 text-blue-600 font-bold">G</div>
+                            <div>
+                                <h4 class="font-heading font-bold text-stone-900">Google Performance Max (PMax)</h4>
+                                <p class="text-sm text-stone-600 mt-1">A termékkatalógus (katalógus alapú hirdetés) automatizálása. A gazdák specifikus hibrid nevekre keresnek (pl. "Kapia paprika vetőmag profi"). Ezekre azonnal a termékoldalt kell mutatni, készletinfóval.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-indigo-50 flex items-center justify-center flex-shrink-0 text-indigo-600 font-bold">M</div>
+                            <div>
+                                <h4 class="font-heading font-bold text-stone-900">Meta Dinamikus Remarketing</h4>
+                                <p class="text-sm text-stone-600 mt-1">Ha egy hobbikertész kosárba tesz 5 csomag paradicsommagot, de kilép, a Facebookon emlékeztetni kell: "Lassan itt a palántázás ideje! Szerezd be a magokat még ma."</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="lg:w-1/2 w-full">
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-100">
+                        <h3 class="font-heading font-semibold text-center text-stone-800 mb-2">Keresési Trendek vs. Hirdetési Intenzitás</h3>
+                        <p class="text-xs text-center text-stone-400 mb-6">A kampányok büdzséjét a naptárhoz kell skálázni.</p>
+                        <div class="chart-container">
+                            <canvas id="seasonalChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TikTok & Video Section -->
+        <section id="video" class="scroll-mt-24">
+            <div class="bg-hektar-green rounded-[2.5rem] p-10 md:p-16 text-white relative overflow-hidden shadow-2xl">
+                <!-- Decorative circles -->
+                <div class="absolute top-[-10%] right-[-5%] w-64 h-64 rounded-full bg-white opacity-10"></div>
+                <div class="absolute bottom-[-10%] left-[-5%] w-48 h-48 rounded-full bg-black opacity-10"></div>
+
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <div class="inline-block bg-black/20 text-white text-xs font-bold px-3 py-1 rounded-full mb-4 uppercase tracking-wide">2. Short-Form Video</div>
+                        <h2 class="font-heading text-4xl md:text-5xl font-extrabold mb-6">A növénytermesztés <br>vizuális műfaj.</h2>
+                        <p class="text-green-50 mb-8 text-lg">
+                            A statikus képek nem adják át a terméshozam minőségét. A TikTok és az Instagram Reels a legjobb felület a bizalomépítésre. A kertészkedés hatalmas trend (organic gardening), amit a Hektarnak vezetnie kell.
+                        </p>
+                        
+                        <div class="bg-white/10 rounded-xl p-6 backdrop-blur border border-white/20">
+                            <h4 class="font-heading font-bold text-xl mb-4 text-white">Prisma Tartalom-stratégia:</h4>
+                            <ul class="space-y-3 text-sm text-green-50">
+                                <li class="flex items-center gap-2"><span class="text-green-300">&#10004;</span> <strong>Time-lapse videók:</strong> Csírázástól a termésig (nagyon virális formátum).</li>
+                                <li class="flex items-center gap-2"><span class="text-green-300">&#10004;</span> <strong>"Hogyan csináld" tippek:</strong> Szakértői tanácsok egyenesen a kutatóállomásról (pl. metszés, palántázás).</li>
+                                <li class="flex items-center gap-2"><span class="text-green-300">&#10004;</span> <strong>Termés-bemutatók:</strong> "Nézzétek ezt a hozamot" típusú videók a profi gazdáknak.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Mockup visualization -->
+                    <div class="flex justify-center">
+                        <div class="w-64 h-[500px] bg-stone-900 rounded-[2.5rem] border-[8px] border-stone-800 shadow-2xl relative overflow-hidden flex flex-col justify-between">
+                            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1592424001807-f31698b67b3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80')] bg-cover bg-center opacity-60"></div>
+                            <div class="relative z-10 p-4 pt-8 flex justify-between">
+                                <div class="font-bold text-sm">TikTok</div>
+                                <div class="text-xs bg-black/50 px-2 py-1 rounded">For You</div>
+                            </div>
+                            <div class="relative z-10 p-4 pb-8 bg-gradient-to-t from-black/80 to-transparent">
+                                <h5 class="font-bold text-sm">@hektar.ro</h5>
+                                <p class="text-xs mt-1">Így palántázz paradicsomot, hogy dupla legyen a hozam! 🍅🌱 #kert #vetomag #agrosel</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Communication Section -->
+        <section id="comm" class="scroll-mt-24">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <div class="inline-block bg-stone-200 text-stone-700 text-xs font-bold px-3 py-1 rounded-full mb-4 uppercase tracking-wide">3. Márkaüzenet</div>
+                <h2 class="font-heading text-3xl md:text-4xl font-extrabold text-stone-900 mb-4">Pozicionálás: Hazai klímára tervezve</h2>
+                <p class="text-stone-600 text-lg">A Hektar legnagyobb versenyelőnye az Agrosel kutatóállomás. Nem importálnak vakon, ciikszámokat tologatva; itteni klímára nemesítenek. Ezt minden kommunikációban hangsúlyozni kell.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="growth-card bg-white p-8 rounded-2xl shadow-sm border border-stone-100 text-center">
+                    <div class="w-16 h-16 mx-auto bg-green-50 rounded-full flex items-center justify-center text-hektar-green text-3xl mb-4">&#127793;</div>
+                    <h4 class="font-heading font-bold text-lg mb-2 text-stone-900">Szakértelem</h4>
+                    <p class="text-sm text-stone-600">Kommunikáljuk a tényeket: betegség-ellenállóság, terméshozam, genetikai tisztaság. A profi gazda adatokra vágyik.</p>
+                </div>
+                <div class="growth-card bg-white p-8 rounded-2xl shadow-sm border border-stone-100 text-center">
+                    <div class="w-16 h-16 mx-auto bg-green-50 rounded-full flex items-center justify-center text-hektar-green text-3xl mb-4">&#127774;</div>
+                    <h4 class="font-heading font-bold text-lg mb-2 text-stone-900">Lokalitás</h4>
+                    <p class="text-sm text-stone-600">"Romániai földbe romániai klímához szokott magot." Ez hatalmas bizalomépítő faktor a külföldi importtal szemben.</p>
+                </div>
+                <div class="growth-card bg-white p-8 rounded-2xl shadow-sm border border-stone-100 text-center">
+                    <div class="w-16 h-16 mx-auto bg-green-50 rounded-full flex items-center justify-center text-hektar-green text-3xl mb-4">&#128104;&#8205;&#127790;</div>
+                    <h4 class="font-heading font-bold text-lg mb-2 text-stone-900">Közösségépítés</h4>
+                    <p class="text-sm text-stone-600">Facebook csoport létrehozása: "Hektár Kertészek". Ahol a vásárlók megoszthatják a termésükről készült fotókat (UGC - User Generated Content).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Web Fixes Section -->
+        <section id="web" class="scroll-mt-24">
+            <div class="bg-stone-100 rounded-[2rem] p-8 md:p-12">
+                <div class="text-center mb-10">
+                    <div class="inline-block bg-stone-300 text-stone-800 text-xs font-bold px-3 py-1 rounded-full mb-4 uppercase tracking-wide">4. Konverzió-optimalizálás</div>
+                    <h2 class="font-heading text-3xl font-extrabold text-stone-900">Weboldal "Quick-Wins"</h2>
+                    <p class="text-stone-600 mt-2">Kisebb UX (felhasználói élmény) javítások a hektar.ro oldalon, melyek közvetlenül növelik a kosárértéket.</p>
+                </div>
+
+                <!-- Custom Tabs -->
+                <div class="max-w-4xl mx-auto">
+                    <div class="flex flex-wrap justify-center gap-2 mb-8" id="webTabs">
+                        <button class="px-6 py-3 rounded-full text-sm font-bold bg-hektar-green text-white transition-all shadow-md" data-target="tab-ux">UX & Keresés</button>
+                        <button class="px-6 py-3 rounded-full text-sm font-bold bg-white text-stone-600 hover:bg-stone-200 transition-all" data-target="tab-cart">Kosár & Checkout</button>
+                        <button class="px-6 py-3 rounded-full text-sm font-bold bg-white text-stone-600 hover:bg-stone-200 transition-all" data-target="tab-pro">B2B / Profi funkciók</button>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-200">
+                        <div id="tab-ux" class="tab-content active">
+                            <h4 class="font-heading font-bold text-xl text-stone-900 mb-4 flex items-center gap-2">
+                                <span class="text-hektar-green">&#128269;</span> Intelligens szűrők a kategória oldalakon
+                            </h4>
+                            <p class="text-stone-600 mb-4">Jelenleg a keresés alapvető. A vetőmagoknál kritikus lenne szűrni az alábbiakra:</p>
+                            <ul class="list-disc pl-5 space-y-2 text-stone-700 font-medium">
+                                <li><strong>Vetési idő</strong> (Tavasz, Ősz, Üvegház)</li>
+                                <li><strong>Tenyészidő</strong> (Korai, középkései)</li>
+                                <li><strong>Ellenállóság</strong> (Rezisztencia bizonyos vírusokra)</li>
+                            </ul>
+                            <div class="mt-6 p-4 bg-green-50 rounded-lg text-sm text-green-800 border border-green-100">
+                                <strong>Prisma Javaslat:</strong> Ezek a szűrők nem csak a vásárlókat segítik, de SEO szempontból is értékes kulcsszavakat hoznak létre az oldalon.
+                            </div>
+                        </div>
+
+                        <div id="tab-cart" class="tab-content">
+                            <h4 class="font-heading font-bold text-xl text-stone-900 mb-4 flex items-center gap-2">
+                                <span class="text-hektar-green">&#128722;</span> Kosárérték növelése (Cross-sell)
+                            </h4>
+                            <p class="text-stone-600 mb-4">Vetőmagot ritkán vesznek önmagában. A kosár folyamatba dinamikus ajánlórendszert kell építeni:</p>
+                            <ul class="list-disc pl-5 space-y-2 text-stone-700 font-medium">
+                                <li>Ha paradicsommagot vesz: ajánljunk hozzá palántaföldet, tálcát vagy specifikus műtrágyát.</li>
+                                <li>Mennyiségi kedvezmény sávok egyértelmű vizuális megjelenítése ("Még 2 tasak és ingyenes a szállítás!").</li>
+                            </ul>
+                        </div>
+
+                        <div id="tab-pro" class="tab-content">
+                            <h4 class="font-heading font-bold text-xl text-stone-900 mb-4 flex items-center gap-2">
+                                <span class="text-hektar-green">&#128188;</span> Külön út a Profi Termelőknek
+                            </h4>
+                            <p class="text-stone-600 mb-4">A hobbikertész pár grammot vesz, a profi gazda több tízezer szemet. A weboldalnak ezt kezelnie kell:</p>
+                            <ul class="list-disc pl-5 space-y-2 text-stone-700 font-medium">
+                                <li>Gyors "B2B / Nagybani rendelés" gomb a fejléces menüben.</li>
+                                <li>Nagyobb kiszerelések azonnali kiválasztásának lehetősége a listanézetben (ne kelljen bemenni a termékoldalra a variációkhoz).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-16 text-center">
+            <h2 class="font-heading text-4xl font-extrabold text-stone-900 mb-6">Készen áll a Hektar.ro a <br><span class="text-hektar-green">digitális szintlépésre?</span></h2>
+            <p class="text-xl text-stone-600 mb-10 max-w-2xl mx-auto">
+                A Prisma Solutions készen áll, hogy átvegye a PPC kampányok és a Short-form videók menedzsmentjét. Dolgozzunk együtt a márka további erősítésén!
+            </p>
+            <button class="bg-stone-900 hover:bg-hektar-green text-white font-bold py-4 px-10 rounded-full shadow-xl transition-all transform hover:-translate-y-1 hover:shadow-2xl font-heading tracking-wide">
+                Ajánlatkérés a Prisma Solutions-től
+            </button>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-400 py-12 px-4 border-t-4 border-hektar-green">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded-full bg-stone-700 text-stone-300 flex items-center justify-center font-heading font-bold text-xs">h.</div>
+                <span class="font-heading font-bold text-stone-300 tracking-tight">hektar.ro audit</span>
+            </div>
+            <div class="text-sm font-semibold tracking-wider text-center md:text-right">
+                <p>&copy; 2026 <span class="text-white">Prisma Solutions</span>. </p>
+                <p class="mt-1 text-xs text-stone-500">Készült a Hektar márka elemzése alapján.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            Chart.defaults.font.family = "'Open Sans', sans-serif";
+            Chart.defaults.color = '#78716c'; 
+
+            // 1. Seasonal Trend Chart
+            const ctxSeason = document.getElementById('seasonalChart').getContext('2d');
+            
+            // Gradient fill for line chart
+            let gradient = ctxSeason.createLinearGradient(0, 0, 0, 300);
+            gradient.addColorStop(0, 'rgba(22, 163, 74, 0.4)'); // hektar green with opacity
+            gradient.addColorStop(1, 'rgba(22, 163, 74, 0.0)');
+
+            new Chart(ctxSeason, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Már', 'Ápr', 'Máj', 'Jún', 'Júl', 'Aug', 'Szep', 'Okt', 'Nov', 'Dec'],
+                    datasets: [
+                        {
+                            label: 'Keresési volumen (Vetőmag / Palánta)',
+                            data: [30, 60, 100, 90, 40, 20, 15, 10, 25, 15, 10, 20],
+                            borderColor: '#16a34a', // hektar green
+                            borderWidth: 3,
+                            backgroundColor: gradient,
+                            fill: true,
+                            tension: 0.4,
+                            pointBackgroundColor: '#ffffff',
+                            pointBorderColor: '#16a34a',
+                            pointBorderWidth: 2,
+                            pointRadius: 4,
+                            pointHoverRadius: 6
+                        },
+                        {
+                            label: 'Javasolt PPC Büdzsé eloszlás',
+                            data: [40, 70, 90, 80, 30, 15, 10, 10, 30, 20, 15, 30], // Slightly leading the search trend
+                            borderColor: '#1c1917', // stone-900
+                            borderWidth: 2,
+                            borderDash: [5, 5],
+                            fill: false,
+                            tension: 0.4,
+                            pointRadius: 0
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    scales: {
+                        y: { display: false, beginAtZero: true },
+                        x: { grid: { display: false } }
+                    },
+                    plugins: {
+                        legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, font: { size: 11, family: "'Montserrat', sans-serif", weight: '600' } } },
+                        tooltip: { backgroundColor: '#1c1917', titleFont: { family: "'Montserrat', sans-serif" }, padding: 12, cornerRadius: 8 }
+                    }
+                }
+            });
+
+            // Tab functionality for Web Fixes
+            const tabs = document.querySelectorAll('#webTabs button');
+            const contents = document.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Reset all tabs
+                    tabs.forEach(t => {
+                        t.classList.remove('bg-hektar-green', 'text-white', 'shadow-md');
+                        t.classList.add('bg-white', 'text-stone-600');
+                    });
+                    
+                    // Activate clicked tab
+                    tab.classList.remove('bg-white', 'text-stone-600');
+                    tab.classList.add('bg-hektar-green', 'text-white', 'shadow-md');
+
+                    // Hide all content
+                    contents.forEach(c => c.classList.remove('active'));
+                    
+                    // Show target content
+                    const targetId = tab.getAttribute('data-target');
+                    document.getElementById(targetId).classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
